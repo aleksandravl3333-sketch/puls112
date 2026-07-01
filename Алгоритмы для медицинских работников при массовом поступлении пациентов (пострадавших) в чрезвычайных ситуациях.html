@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+    <title>Пульс 112 — Ситуационный центр</title>
+    <style>
+        /* Базовые сбросы и шрифты */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            background: #f4f7fc;
+            color: #1a2a3a;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 60px rgba(0, 20, 40, 0.12);
+            overflow: hidden;
+            padding: 30px 35px 50px;
+        }
+
+        /* Шапка */
+        .header {
+            border-bottom: 2px solid #e6edf4;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left h1 {
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: #003366;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-left h1 small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #2c5a7a;
+            background: #eef3f9;
+            padding: 2px 16px;
+            border-radius: 40px;
+        }
+
+        .header-left .sub {
+            font-size: 1.1rem;
+            color: #2c5a7a;
+            margin-top: 6px;
+            font-weight: 400;
+            border-left: 5px solid #cc0033;
+            padding-left: 18px;
+        }
+
+        .badge {
+            background: #cc0033;
+            color: white;
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+
+        /* Поиск */
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 14px 20px;
+            border: 2px solid #dce5ef;
+            border-radius: 60px;
+            font-size: 1rem;
+            background: white;
+            transition: 0.25s;
+            min-width: 200px;
+        }
+
+        .search-box input:focus {
+            border-color: #003366;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(0, 51, 102, 0.08);
+        }
+
+        .search-box button {
+            background: #003366;
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .search-box button:hover {
+            background: #002244;
+            transform: scale(1.01);
+        }
+
+        /* Навигация по категориям (плитки) */
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            margin-bottom: 40px;
+        }
+
+        .nav-card {
+            background: #f0f5fb;
+            border-radius: 18px;
+            padding: 18px 18px 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 2px solid transparent;
+            font-weight: 600;
+            color: #003366;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .nav-card:hover {
+            background: #e2ebf5;
+            border-color: #003366;
+            transform: translateY(-3px);
+        }
+
+        .nav-card .icon {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* Основной контент – карточки документов */
+        .section {
+            margin-bottom: 45px;
+        }
+
+        .section h2 {
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: #003366;
+            border-bottom: 3px solid #cc0033;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .section h2 span {
+            font-size: 0.9rem;
+            font-weight: 400;
+            background: #e9eff6;
+            color: #1f4b6e;
+            padding: 0 14px;
+            border-radius: 30px;
+        }
+
+        .doc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 22px;
+        }
+
+        .doc-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 22px 24px 20px;
+            box-shadow: 0 4px 12px rgba(0, 20, 40, 0.06);
+            border: 1px solid #e2eaf2;
+            transition: 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .doc-card:hover {
+            box-shadow: 0 8px 24px rgba(0, 40, 80, 0.10);
+            border-color: #b6cde0;
+        }
+
+        .doc-card .title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #002b4f;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .doc-card .title .tag {
+            background: #cc0033;
+            color: white;
+            font-size: 0.6rem;
+            font-weight: 700;
+            padding: 2px 12px;
+            border-radius: 40px;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .doc-card .title .tag.green {
+            background: #1f7a4a;
+        }
+        .doc-card .title .tag.orange {
+            background: #c96a00;
+        }
+        .doc-card .title .tag.blue {
+            background: #005a8c;
+        }
+        .doc-card .title .tag.purple {
+            background: #6f3b8c;
+        }
+
+        .doc-card .desc {
+            color: #2c4a66;
+            font-size: 0.95rem;
+            flex: 1;
+            margin: 6px 0 14px;
+        }
+
+        .doc-card .meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #4d6e8c;
+            border-top: 1px dashed #dce5ef;
+            padding-top: 14px;
+            margin-top: 4px;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .doc-card .btn {
+            background: #003366;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.15s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .doc-card .btn:hover {
+            background: #002244;
+        }
+
+        .doc-card .btn-outline {
+            background: transparent;
+            color: #003366;
+            border: 2px solid #003366;
+        }
+
+        .doc-card .btn-outline:hover {
+            background: #003366;
+            color: white;
+        }
+
+        /* Модальное окно для просмотра содержимого документа */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 10, 25, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            border-radius: 28px;
+            padding: 30px 35px;
+            overflow-y: auto;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .modal-content .close {
+            position: sticky;
+            top: 0;
+            float: right;
+            background: #eef2f7;
+            border: none;
+            font-size: 2rem;
+            line-height: 1;
+            width: 44px;
+            height: 44px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 300;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content .close:hover {
+            background: #cc0033;
+            color: white;
+        }
+
+        .modal-content h3 {
+            font-size: 1.8rem;
+            color: #003366;
+            margin-bottom: 20px;
+            margin-top: 0;
+            padding-right: 60px;
+        }
+
+        .modal-content .body-text {
+            font-size: 1rem;
+            color: #1a2e44;
+            white-space: pre-wrap;
+            line-height: 1.7;
+        }
+
+        .modal-content .body-text table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 0.95rem;
+        }
+
+        .modal-content .body-text table td, 
+        .modal-content .body-text table th {
+            border: 1px solid #cbd8e6;
+            padding: 8px 14px;
+            vertical-align: top;
+        }
+
+        .modal-content .body-text table th {
+            background: #eaf0f7;
+            font-weight: 600;
+        }
+
+        .modal-content .body-text ul, 
+        .modal-content .body-text ol {
+            padding-left: 24px;
+            margin: 8px 0;
+        }
+
+        .footnote {
+            margin-top: 30px;
+            background: #f0f5fb;
+            border-radius: 16px;
+            padding: 14px 22px;
+            color: #1f4b6e;
+            font-size: 0.9rem;
+            border-left: 6px solid #cc0033;
+        }
+
+        /* Адаптив */
+        @media (max-width: 700px) {
+            .container { padding: 16px; }
+            .header-left h1 { font-size: 1.6rem; }
+            .badge { font-size: 0.8rem; padding: 4px 16px; }
+            .doc-grid { grid-template-columns: 1fr; }
+            .nav-grid { grid-template-columns: 1fr 1fr; }
+            .modal-content { padding: 20px; }
+        }
+
+        @media (max-width: 480px) {
+            .nav-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Скролл */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #e6edf4; }
+        ::-webkit-scrollbar-thumb { background: #8aa3bc; border-radius: 8px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-left">
+            <h1>
+                🚑 Ситуационный Центр
+                <small>Пульс 112</small>
+            </h1>
+            <div class="sub">
+                Алгоритмы для медицинских работников при массовом поступлении пациентов (пострадавших) в чрезвычайных ситуациях
+            </div>
+        </div>
+        <div class="badge">
+            📅 01.07.2026 · Версия 2.0
+        </div>
+    </header>
+
+    <!-- ПОИСК -->
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="🔍 Поиск по названиям, тегам, ключевым словам..." onkeyup="filterDocs()">
+        <button onclick="filterDocs()">Найти</button>
+    </div>
+
+    <!-- БЫСТРАЯ НАВИГАЦИЯ ПО КАТЕГОРИЯМ -->
+    <div class="nav-grid" id="categoryNav">
+        <div class="nav-card" data-cat="all" onclick="filterCategory('all')"><span class="icon">📋</span> Все документы</div>
+        <div class="nav-card" data-cat="организация" onclick="filterCategory('организация')"><span class="icon">🏛️</span> Организация приёма</div>
+        <div class="nav-card" data-cat="неотложка" onclick="filterCategory('неотложка')"><span class="icon">⚡</span> Неотложные состояния</div>
+        <div class="nav-card" data-cat="травма" onclick="filterCategory('травма')"><span class="icon">🩻</span> Травма / Политравма</div>
+        <div class="nav-card" data-cat="инфекция" onclick="filterCategory('инфекция')"><span class="icon">🧪</span> Инфекционная безопасность</div>
+        <div class="nav-card" data-cat="инструменты" onclick="filterCategory('инструменты')"><span class="icon">📊</span> Шкалы / Калькуляторы</div>
+    </div>
+
+    <!-- КОНТЕНТ - все документы сгруппированы по категориям -->
+    <div id="docsContainer">
+
+        <!-- ===== КАТЕГОРИЯ: ОРГАНИЗАЦИЯ ===== -->
+        <div class="section" data-category="организация">
+            <h2>🏛️ Организация приёма и маршрутизация <span>при массовых поступлениях</span></h2>
+            <div class="doc-grid">
+                <div class="doc-card" data-tags="sbarmarshrut">
+                    <div class="title"><span>📄</span> SBAR – передача пациента <span class="tag blue">шаблон</span></div>
+                    <div class="desc">Структурированная передача информации при госпитализации или консультации. Ситуация, Анамнез, Оценка, Рекомендация.</div>
+                    <div class="meta"><span>📌 Форма для заполнения</span><button class="btn" onclick="openDoc('sbar')">Открыть</button></div>
+                </div>
+                <div class="doc-card" data-tags="marshrut">
+                    <div class="title"><span>🗺️</span> Маршрутизация пациентов <span class="tag orange">приказ 1007</span></div>
+                    <div class="desc">Таблица предпочтительных стационаров для экстренной доставки: инсульт, инфаркт, политравма, ожоги, отравления, дети.</div>
+                    <div class="meta"><span>🏥 Московская область</span><button class="btn" onclick="openDoc('marshrut')">Открыть</button></div>
+                </div>
+                <div class="doc-card" data-tags="massov">
+                    <div class="title"><span>👥</span> Памятки при массовом поступлении <span class="tag red">ЧС</span></div>
+                    <div class="desc">Обязанности руководителя, медсестры-администратора, старшего врача, ответственного хирурга и реаниматолога.</div>
+                    <div class="meta"><span>📋 Алгоритм действий</span><button class="btn" onclick="openDoc('massov')">Открыть</button></div>
+                </div>
+                <div class="doc-card" data-tags="spisok">
+                    <div class="title"><span>📋</span> Список поступивших (форма №1 и №2) <span class="tag blue">учёт</span></div>
+                    <div class="desc">Форма №1 — поименный список, форма №2 — сводка по сортировочным группам (красный, жёлтый, зелёный, чёрный).</div>
+                    <div class="meta"><span>📊 Штабной учёт</span><button class="btn" onclick="openDoc('spisok')">Открыть</button></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== КАТЕГОРИЯ: НЕОТЛОЖКА ===== -->
+        <div class="section" data-category="неотложка">
+            <h2>⚡ Алгоритмы неотложных состояний <span>по приказам 388н, 1202н</span></h2>
+            <div class="doc-grid">
+                <div class="doc-card" data-tags="infarktinsult">
+                    <div class="title"><span>🧠</span> Инсульт / ОКС / Анафилаксия <span class="tag red">критические</span></div>
+                    <div class="desc">Чек-листы: ABCDE, FAST-тест, окно 4,5 ч, тромболизис, ЭКГ за 10 мин, аспирин, нитроглицерин, адреналин.</div>
+                    <div class="meta"><span>⏱️ Время — мозг!</span><button class="btn" onclick="openDoc('neotlozhka')">Открыть</button></div>
+                </div>
+                <div class="doc-card" data-tags="otravlenie">
+                    <div class="title"><span>☠️</span> Отравления / Ожоги / Утопление <span class="tag orange">токсикология</span></div>
+                    <div class="desc">Общий подход: антидоты, промывание, активированный уголь, форсированный диурез, формула Паркленда.</div>
+                    <div class="meta"><span>🧪 Экстренная помощь</span><button class="btn" onclick="openDoc('neotlozhka2')">Открыть</button></div>
+                </div>
+                <div class="doc-card" data-tags="elektrotravmadtp">
+                    <div class="title"><span>⚡</span> Электротравма / ДТП <span class="tag purple">сочетанная травма</span></div>
+                    <div class="desc">Безопасность, ABCDE, СЛР, иммобилизация шейного отдела, FAST/eFAST, два венозных доступа, травма-центр.</div>
+                    <div class="meta"><span>🚑 Дорожно-транспортные</span><button class="btn" onclick="openDoc('neotlozhka3')">Открыть</button></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== КАТЕГОРИЯ: ТРАВМА ===== -->
+        <div class="section" data-category="травма">
+            <h2>🩻 Травма груди и политравма <span>локальный протокол РКБ</span></h2>
+            <div class="doc-grid">
+                <div class="doc-card" data-tags="grugpol">
+                    <div class="title"><span>🫁</span> Закрытая травма груди <span class="tag red">красные флаги</span></div>
+                    <div class="desc">ABCDE, напряжённый пневмоторакс, массивный гемоторакс, реберный клапан, ушиб сердца, маршрутизация, дренирование.</div>
+                    <div class="meta"><span>🏥 БУЗ РА «РКБ»</span><button class="btn" onclick="openDoc('grug')">Открыть</button></div>
+                </div>
+                <div class="doc-card" data-tags="polig">
+                    <div class="title"><span>🦴</span> Политравма · Алгоритм обследования <span class="tag orange">ISS ≥16</span></div>
+                    <div class="desc">ABC(D)E, шоковый индекс, RTS, FAST/eFAST, damage control, летальная триада, TASH, показания к МСКТ.</div>
+                    <div class="meta"><span>📋 Чек-лист</span><button class="btn" onclick="openDoc('polit')">Открыть</button></div>
+                </div>
+                <div class="doc-card" data-tags="efast">
+                    <div class="title"><span>📐</span> Протокол EFAST (бланк) <span class="tag blue">УЗИ при травме</span></div>
+                    <div class="desc">Расширенное фокусированное УЗИ: перикард, плевра, пневмоторакс, брюшная полость (Моррисон, селезёнка, малый таз).</div>
+                    <div class="meta"><span>🖊️ Заполняемый бланк</span><button class="btn" onclick="openDoc('efast')">Открыть</button></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== КАТЕГОРИЯ: ИНФЕКЦИОННАЯ БЕЗОПАСНОСТЬ ===== -->
+        <div class="section" data-category="инфекция">
+            <h2>🧪 Инфекционная безопасность и СИЗ <span>защита бригады</span></h2>
+            <div class="doc-grid">
+                <div class="doc-card" data-tags="siz">
+                    <div class="title"><span>🛡️</span> Средства индивидуальной защиты <span class="tag orange">СИЗ</span></div>
+                    <div class="desc">Маски, респираторы FFP2/FFP3, очки, перчатки, халаты, бахилы. При особо опасных инфекциях — противочумный костюм.</div>
+                    <div class="meta"><span>🧤 Алгоритм надевания</span><button class="btn" onclick="openDoc('siz')">Открыть</button></div>
+                </div>
+                <div class="doc-card" data-tags="dezinfekcia">
+                    <div class="title"><span>🧴</span> Обработка рук и дезинфекция <span class="tag green">правила ВОЗ</span></div>
+                    <div class="desc">Мытьё с мылом (40–60 сек), антисептик (20–30 сек), моменты обработки. Классы отходов А, Б, В — утилизация.</div>
+                    <div class="meta"><span>🧼 Гигиена</span><button class="btn" onclick="openDoc('dez')">Открыть</button></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== КАТЕГОРИЯ: ИНСТРУМЕНТЫ ===== -->
+        <div class="section" data-category="инструменты">
+            <h2>📊 Шкалы, калькуляторы и справочник <span>быстрая оценка</span></h2>
+            <div class="doc-grid">
+                <div class="doc-card" data-tags="shkaly">
+                    <div class="title"><span>📐</span> Шкалы и калькуляторы <span class="tag purple">GCS, RTS, Паркленд</span></div>
+                    <div class="desc">Шкала комы Глазго (GCS), шоковый индекс, RTS, формула Паркленда для ожогов — интерактивные расчёты.</div>
+                    <div class="meta"><span>🧮 Онлайн-калькулятор</span><button class="btn" onclick="openDoc('shkaly')">Открыть</button></div>
+                </div>
+                <div class="doc-card" data-tags="preparaty">
+                    <div class="title"><span>💊</span> Справочник экстренных препаратов <span class="tag red">дозировки</span></div>
+                    <div class="desc">Адреналин, атропин, допамин, амиодарон, морфин, налоксон, дексаметазон, активированный уголь, кальция хлорид.</div>
+                    <div class="meta"><span>💉 Таблица доз</span><button class="btn" onclick="openDoc('prep')">Открыть</button></div>
+                </div>
+                <div class="doc-card" data-tags="cheklist">
+                    <div class="title"><span>✅</span> Чек-лист готовности бригады <span class="tag blue">оснащение</span></div>
+                    <div class="desc">Оснащение автомобиля (дефибриллятор, ИВЛ, пульсоксиметр, укладки), документация, персонал, предрейсовый осмотр.</div>
+                    <div class="meta"><span>🚑 Автомобиль класса В/С</span><button class="btn" onclick="openDoc('cheklist')">Открыть</button></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footnote">
+        ⚡ <strong>Важно:</strong> Все документы основаны на приказах 388н, 1202н, 323-ФЗ, Тарифном соглашении МО 2026. 
+        Время доезда — не более 20 минут для экстренных вызовов (п.11 Приказа №388н). 
+        При расхождениях с локальными протоколами — руководствуйтесь действующими нормативными актами.
+    </div>
+
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО -->
+<div class="modal" id="docModal">
+    <div class="modal-content">
+        <button class="close" onclick="closeModal()">×</button>
+        <h3 id="modalTitle">Заголовок</h3>
+        <div class="body-text" id="modalBody">
+            Содержание документа...
+        </div>
+    </div>
+</div>
+
+<script>
+    // ==================== ДАННЫЕ ДОКУМЕНТОВ ====================
+    const docsData = {
+        // ---- Организация ----
+        sbar: {
+            title: 'SBAR – передача пациента',
+            content: `
+                <h4>📋 Форма структурированной передачи</h4>
+                <p><strong>Заполните поля для госпитализации или консультации:</strong></p>
+                <ul>
+                    <li><strong>S – Ситуация (Situation):</strong> Кто пациент? Что произошло? (пример: мужчина 65 лет, без сознания, упал с высоты 3 м, травма головы)</li>
+                    <li><strong>B – Анамнез (Background):</strong> Возраст, сопутствующие заболевания, лекарства, аллергии (пример: гипертония, СД 2 типа, метформин, аллергия на пенициллин)</li>
+                    <li><strong>A – Оценка (Assessment):</strong> Витальные показатели, неврологический статус, FAST/ЭКГ (пример: АД 90/60, пульс 120, SpO2 92%, GCS 8, положительный FAST по Morrison)</li>
+                    <li><strong>R – Рекомендация (Recommendation):</strong> Что требуется? Специалисты, приоритеты (пример: интубация, нейрохирург, КТ головы, подготовка к операционной)</li>
+                </ul>
+                <p><em>Передал (ФИО, должность): ___________  Принял (ФИО, должность): ___________</em></p>
+            `
+        },
+        marshrut: {
+            title: 'Маршрутизация пациентов (МО)',
+            content: `
+                <h4>🏥 Таблица предпочтительных стационаров (приказ МЗ МО №1007)</h4>
+                <table>
+                    <tr><th>Профиль</th><th>Тип стационара</th><th>Примеры учреждений</th><th>Примечание</th></tr>
+                    <tr><td>🔴 Инсульт</td><td>Сосудистый центр</td><td>МОНИКИ, Мытищинская ГКБ, Королёвская ГБ</td><td>≤60 мин, КТ/МРТ</td></tr>
+                    <tr><td>🔴 Инфаркт (ОКС)</td><td>Сосудистый центр с ЧКВ</td><td>МОНИКИ, Балашихинская ОБ, Подольская ГКБ</td><td>ЧКВ ≤120 мин</td></tr>
+                    <tr><td>🟡 Политравма</td><td>Травмцентр 1 уровня</td><td>МОНИКИ, Мытищинская ГКБ, Люберецкая ОБ</td><td>круглосуточная операционная</td></tr>
+                    <tr><td>🟡 Ожоги >20%</td><td>Ожоговый центр</td><td>МОНИКИ (отделение термической травмы)</td><td>лицо, кисти, промежность</td></tr>
+                    <tr><td>🟢 Отравления</td><td>Токсикологический центр</td><td>МОНИКИ (токсикология)</td><td>диализ, антидоты</td></tr>
+                    <tr><td>🔵 Дети (тяжёлые)</td><td>Детская многопрофильная</td><td>МОДКТОБ</td><td>реанимация, хирургия</td></tr>
+                    <tr><td>🟡 Акушерские</td><td>Перинатальный центр</td><td>МОНИИАГ, МОПЦ</td><td>угроза жизни матери/плода</td></tr>
+                    <tr><td>🟢 Психиатрия</td><td>Психиатрическая больница</td><td>ПБ №2 и др. по секторам</td><td>агрессия, суицид</td></tr>
+                </table>
+                <p><em>Принцип «load and go» — после стабилизации.</em></p>
+            `
+        },
+        massov: {
+            title: 'Памятки при массовом поступлении пострадавших',
+            content: `
+                <h4>👥 Обязанности ответственных лиц</h4>
+                <ul>
+                    <li><strong>Руководитель МО:</strong> зафиксировать время сигнала, оповестить старшего врача, руководителей, прибыть в приёмное отделение, контролировать сортировку и освобождение коек.</li>
+                    <li><strong>Медсестра-администратор:</strong> оповестить зам. по сестринской работе, транспортную службу, проверить резерв каталок, расставить персонал.</li>
+                    <li><strong>Старший врач приёмного отделения:</strong> зафиксировать время, оповестить службы, освободить приёмное отделение (выписка/перевод), сформировать сортировочные бригады.</li>
+                    <li><strong>Ответственный хирург:</strong> сортировка «красных», определение очередности операций (Cito), координация хирургической помощи.</li>
+                    <li><strong>Ответственный реаниматолог:</strong> освобождение шокового зала и ОРИТ, организация анестезиологов, развёртывание ОПК.</li>
+                </ul>
+                <p><strong>Важно:</strong> в нерабочее время функции руководителя МО выполняет дежурный администратор.</p>
+            `
+        },
+        spisok: {
+            title: 'Список поступивших (форма №1 и №2)',
+            content: `
+                <h4>📋 Форма №2 – Сводка по поступившим</h4>
+                <ul>
+                    <li>Всего поступило: ____</li>
+                    <li>Зелёные: ____</li>
+                    <li>Жёлтые: ____</li>
+                    <li>Красные: ____</li>
+                    <li>Чёрные: ____</li>
+                    <li>Госпитализированы: ____</li>
+                    <li>Направлены амбулаторно: ____</li>
+                </ul>
+                <h4>📋 Форма №1 – Поименный список</h4>
+                <p>Таблица с колонками: №, ФИО, Пол, Дата рождения, Время поступления, Сорт. группа, Диагноз, Маршрут, Госпитализация, Примечание, Действие.</p>
+                <p><em>Пример строки: 1, Иванов И.И., муж., 12.05.1985, 14:30, Красный, ЧМТ, Операционная, Госпитализация, жгут наложен.</em></p>
+            `
+        },
+
+        // ---- Неотложка ----
+        neotlozhka: {
+            title: 'Инсульт / ОКС / Анафилактический шок',
+            content: `
+                <h4>🧠 Инсульт (алгоритм)</h4>
+                <ol>
+                    <li>ABCDE – оценить проходимость дыхательных путей, дыхание, кровообращение.</li>
+                    <li>FAST-тест (лицо, рука, речь, время) – при подозрении немедленно вызвать невролога.</li>
+                    <li>Зафиксировать время начала симптомов (терапевтическое окно 4,5 ч).</li>
+                    <li>Глюкоза – исключить гипогликемию.</li>
+                    <li>Транспортировка в ближайший сосудистый центр.</li>
+                    <li>Противопоказания к тромболизису: АД >185/110, антикоагулянты, операция <2 нед.</li>
+                    <li>Мониторинг: пульс, АД, SpO2, ЭКГ.</li>
+                </ol>
+                <h4>❤️ Острый коронарный синдром (инфаркт)</h4>
+                <ol>
+                    <li>ABCDE – дыхание, гемодинамика.</li>
+                    <li>ЭКГ 12 отведений в течение 10 минут.</li>
+                    <li>Аспирин 300 мг разжевать.</li>
+                    <li>Нитроглицерин сублингвально 0,4 мг (при САД >90).</li>
+                    <li>Морфин 2–5 мг в/в при болях.</li>
+                    <li>Транспортировка в сосудистый центр с ЧКВ/тромболизисом.</li>
+                    <li>Мониторинг ЭКГ, АД, пульс. Время до реперфузии ≤120 мин.</li>
+                </ol>
+                <h4>⚡ Анафилактический шок</h4>
+                <ol>
+                    <li>Прекратить контакт с аллергеном.</li>
+                    <li>ABCDE – оценка дыхания и кровообращения.</li>
+                    <li>Адреналин 0,3–0,5 мг (0,01 мг/кг) в/м в переднебоковую поверхность бедра (повторять каждые 5–15 мин).</li>
+                    <li>Оксигенотерапия маской 10–15 л/мин.</li>
+                    <li>Инфузия кристаллоидов 20 мл/кг при гипотонии.</li>
+                    <li>Димедрол 1% 1 мл в/м, преднизолон 90–150 мг в/в.</li>
+                    <li>Мониторинг АД, пульс, SpO2, ЭКГ.</li>
+                </ol>
+            `
+        },
+        neotlozhka2: {
+            title: 'Отравления / Ожоги / Утопление',
+            content: `
+                <h4>☠️ Острые отравления (общий подход)</h4>
+                <ol>
+                    <li>Оценка ABC – проходимость дыхательных путей, дыхание, кровообращение.</li>
+                    <li>Антидоты (налоксон при опиоидах, атропин при ФОС).</li>
+                    <li>Промывание желудка – первые 1–2 часа.</li>
+                    <li>Активированный уголь 1 г/кг внутрь (при сознании).</li>
+                    <li>Форсированный диурез.</li>
+                    <li>Экстракорпоральная детоксикация (гемодиализ, гемосорбция).</li>
+                </ol>
+                <h4>🔥 Термические ожоги</h4>
+                <ul>
+                    <li>Прекратить воздействие, охладить водой 15–20 мин.</li>
+                    <li>ABCDE – особенно дыхание при ожогах лица/шеи.</li>
+                    <li>Инфузионная терапия по формуле Паркленда: 4 мл × % ожога × кг массы (половина в первые 8 ч).</li>
+                    <li>Морфин в/в (титрование).</li>
+                    <li>Антибиотики по показаниям.</li>
+                    <li>Транспортировка в ожоговый центр при >10% у детей, >20% у взрослых.</li>
+                    <li>Контроль диуреза >0,5–1 мл/кг/ч.</li>
+                </ul>
+                <h4>🌊 Утопление</h4>
+                <ol>
+                    <li>Извлечение из воды, СЛР на берегу.</li>
+                    <li>ABCDE, ИВЛ (5 вдохов).</li>
+                    <li>СЛР 30:2.</li>
+                    <li>Оксигенотерапия 100% кислород.</li>
+                    <li>Инфузия при гипотонии.</li>
+                    <li>Транспортировка в реанимацию.</li>
+                </ol>
+            `
+        },
+        neotlozhka3: {
+            title: 'Электротравма / ДТП (сочетанная травма)',
+            content: `
+                <h4>⚡ Электротравма</h4>
+                <ol>
+                    <li>Безопасность – отключить источник тока.</li>
+                    <li>ABCDE – дыхание, кровообращение.</li>
+                    <li>СЛР при остановке сердца.</li>
+                    <li>Ожоги – обработка как термические.</li>
+                    <li>ЭКГ-мониторинг аритмий.</li>
+                    <li>Инфузия при шоке.</li>
+                </ol>
+                <h4>🚗 ДТП / сочетанная травма</h4>
+                <ol>
+                    <li>Оценка обстановки, безопасность.</li>
+                    <li>ABCDE с акцентом на шейный отдел (иммобилизация).</li>
+                    <li>Остановка наружного кровотечения (жгут, давящая повязка).</li>
+                    <li>Два венозных доступа, забор крови на группу, коагулограмму.</li>
+                    <li>УЗИ (FAST/eFAST) – исключение свободной жидкости.</li>
+                    <li>Транспортировка в травматологический центр 1-го уровня.</li>
+                    <li>При напряжённом пневмотораксе – декомпрессия иглой/дренирование.</li>
+                </ol>
+            `
+        },
+
+        // ---- Травма ----
+        grug: {
+            title: 'Закрытая травма груди (локальный протокол РКБ)',
+            content: `
+                <h4>🫁 Красные флаги и неотложные действия</h4>
+                <ul>
+                    <li><strong>SpO2 <90% на кислороде, тахипноэ</strong> → кислород, анальгезия, УЗИ, НИВЛ/ИВЛ, исключить пневмоторакс.</li>
+                    <li><strong>Одностороннее отсутствие дыхания, гипотензия, набухание шейных вен, смещение трахеи</strong> → напряжённый пневмоторакс → срочная декомпрессия и дренирование.</li>
+                    <li><strong>Шок, притупление, ослабление дыхания, большой объём по дренажу</strong> → массивный гемоторакс → дренирование, трансфузионная готовность, при эвакуации >1200 мл или темпе >250 мл/ч → экстренная операция.</li>
+                    <li><strong>Парадоксальные движения грудной стенки</strong> → реберный клапан → обезболивание, кислород, респираторная поддержка, ОРИТ.</li>
+                    <li><strong>Быстро нарастающая подкожная эмфизема, пневмомедиастинум, стойкая утечка воздуха</strong> → повреждение трахеи/бронха → дренирование, бронхоскопия, торакальный хирург.</li>
+                    <li><strong>Боль за грудиной, аритмии, гипотензия, ↑ тропонина</strong> → ушиб сердца, гемоперикард → ЭКГ, тропонин, ЭхоКГ, ОРИТ.</li>
+                </ul>
+                <h4>📋 Диагностика и лечение</h4>
+                <p>У стабильного – КТ/пан-КТ. У нестабильного – eFAST/рентген у постели. Дренирование по показаниям без задержки. Аналгезия – мультимодальная, при реберном клапане – регионарная. Профилактика ТЭО, стресс-язв, пролежней.</p>
+            `
+        },
+        polit: {
+            title: 'Политравма · Алгоритм обследования',
+            content: `
+                <h4>🦴 Критерии политравмы: ISS ≥16 или AIS ≥3 в ≥2 областях + гипотензия/нарушение сознания/ацидоз/коагулопатия/возраст.</h4>
+                <h4>📋 ABCDE – первичный осмотр</h4>
+                <ul>
+                    <li><strong>A:</strong> Оценить обструкцию, кровь/рвоту, травму лица/шеи. Ручная стабилизация шейного отдела. Санация, O2.</li>
+                    <li><strong>B:</strong> ЧДД, SpO2, экскурсия. Исключить напряжённый пневмоторакс, гемоторакс, открытый пневмоторакс, реберный клапан. Декомпрессия/дренирование без задержки.</li>
+                    <li><strong>C:</strong> Остановить наружное кровотечение. 2 венозных катетера или внутрикостный доступ. Забор анализов, тазовый бандаж.</li>
+                    <li><strong>D:</strong> ШКГ, зрачки, очаговая симптоматика. При ЧМТ поддерживать САД >100–110 мм рт.ст.</li>
+                    <li><strong>E:</strong> Полный осмотр, согревание, тёплые растворы.</li>
+                </ul>
+                <h4>📊 Шкалы и ориентиры</h4>
+                <ul>
+                    <li><strong>Шоковый индекс</strong> = ЧСС/САД; >1,0 – шок.</li>
+                    <li><strong>RTS</strong> = 0.9368×GCS + 0.7326×САД + 0.2908×ЧДД; <4 – критическая травма.</li>
+                    <li><strong>Шкала TASH</strong> – вероятность массивной трансфузии (≥9 баллов ~6%, ≥24 ~85%).</li>
+                </ul>
+                <h4>🩸 Противошоковая терапия и damage control</h4>
+                <ul>
+                    <li>Ограничить кристаллоиды (не более 1–2 л).</li>
+                    <li>Ранняя трансфузия компонентов крови, коррекция коагулопатии, контроль Ca2+, транексамовая кислота 1,0 в/в.</li>
+                    <li>При продолжающемся кровотечении допустима пермиссивная гипотензия (САД ~90), при ЧМТ – нет (САД >100–110).</li>
+                    <li>Damage control при нестабильности (ISS >25, T<34°C, ацидоз, коагулопатия) – минимальное вмешательство, затем ОРИТ.</li>
+                </ul>
+            `
+        },
+        efast: {
+            title: 'Протокол EFAST (бланк)',
+            content: `
+                <h4>📐 Расширенное фокусированное УЗИ при травме</h4>
+                <ul>
+                    <li><strong>1. Перикард:</strong> свободная жидкость за сердцем (есть/нет).</li>
+                    <li><strong>2. Плевральные полости:</strong> выпот справа/слева (есть/нет).</li>
+                    <li><strong>3. Пневмоторакс:</strong> скольжение лёгкого (сохранено/отсутствует), признаки пневмоторакса (выявлены/нет).</li>
+                    <li><strong>4. Брюшная полость:</strong> пространство Моррисона, селезёночно-почечное, малый таз, поддиафрагмальное – свободная жидкость (есть/нет).</li>
+                    <li><strong>5. Дополнительно:</strong> состояние паренхиматозных органов, подвижность диафрагмы.</li>
+                </ul>
+                <p><em>Заключение: ___________  Врач УЗД: ___________  Дата: ___________</em></p>
+            `
+        },
+
+        // ---- Инфекция ----
+        siz: {
+            title: 'Средства индивидуальной защиты (СИЗ)',
+            content: `
+                <h4>🛡️ СИЗ для бригады СМП</h4>
+                <ul>
+                    <li><strong>Маска медицинская</strong> – одноразовая, 3-слойная, менять через 2 часа.</li>
+                    <li><strong>Респиратор FFP2/FFP3</strong> – при аэрозольных инфекциях (COVID-19, туберкулёз).</li>
+                    <li><strong>Очки / экран</strong> – защита глаз от брызг.</li>
+                    <li><strong>Перчатки</strong> – нитриловые, надевать перед каждым контактом.</li>
+                    <li><strong>Халат/фартук</strong> – одноразовый, при загрязнении биожидкостями.</li>
+                    <li><strong>Бахилы</strong> – в загрязнённых зонах.</li>
+                    <li><strong>Особо опасная инфекция</strong> – изолирующий костюм (противочумный).</li>
+                </ul>
+                <h4>🧪 Алгоритм при выявлении инфекционного больного</h4>
+                <ol>
+                    <li>Информирование – ТЦМК и Роспотребнадзор по форме 9/ЧС.</li>
+                    <li>Изоляция в отдельный бокс.</li>
+                    <li>СИЗ – полный комплект.</li>
+                    <li>Медицинская помощь, вызов инфекциониста.</li>
+                    <li>Дезинфекция поверхностей, рук, утилизация отходов класса Б/В.</li>
+                    <li>Эвакуация в инфекционный стационар.</li>
+                </ol>
+            `
+        },
+        dez: {
+            title: 'Обработка рук и дезинфекция',
+            content: `
+                <h4>🧴 Правила ВОЗ</h4>
+                <ul>
+                    <li><strong>Мытьё с мылом</strong> – при видимых загрязнениях, 40–60 сек.</li>
+                    <li><strong>Антисептик на спиртовой основе</strong> – при отсутствии видимых загрязнений, 20–30 сек.</li>
+                    <li><strong>Моменты обработки:</strong> до контакта с пациентом, перед чистой процедурой, после риска контакта с биожидкостями, после контакта с пациентом, после контакта с окружающими предметами.</li>
+                </ul>
+                <h4>🗑️ Утилизация отходов</h4>
+                <ul>
+                    <li><strong>Класс А</strong> (неопасные) – обычные контейнеры.</li>
+                    <li><strong>Класс Б</strong> (опасные) – жёлтые пакеты/контейнеры.</li>
+                    <li><strong>Класс В</strong> (чрезвычайно опасные) – красные пакеты, автоклавирование/сжигание.</li>
+                    <li><strong>Колющие/режущие</strong> – жёсткие контейнеры для игл.</li>
+                </ul>
+            `
+        },
+
+        // ---- Инструменты ----
+        shkaly: {
+            title: 'Шкалы и калькуляторы',
+            content: `
+                <h4>📐 Шкала комы Глазго (GCS)</h4>
+                <ul>
+                    <li>Открывание глаз: 4 – spontaneous, 3 – on speech, 2 – on pain, 1 – none.</li>
+                    <li>Речевая реакция: 5 – orientated, 4 – confused, 3 – inappropriate words, 2 – incomprehensible, 1 – none.</li>
+                    <li>Двигательная реакция: 6 – obeys, 5 – localises, 4 – withdrawal, 3 – flexion, 2 – extension, 1 – none.</li>
+                    <li>Сумма: 15 – ясное сознание, ≤8 – кома.</li>
+                </ul>
+                <h4>📊 Шоковый индекс = ЧСС / САД</h4>
+                <p>Норма <0,7; >1,0 – шок.</p>
+                <h4>📊 RTS (Revised Trauma Score)</h4>
+                <p>RTS = 0.9368×GCS + 0.7326×САД + 0.2908×ЧДД. <4 – критическая травма.</p>
+                <h4>🧮 Расчёт инфузий (Паркленд)</h4>
+                <p>Объём за первые 24 ч = 4 мл × % ожога × кг массы. Половина в первые 8 ч.</p>
+                <p><em>Пример: 20% × 70 кг = 5600 мл/24ч (первые 8ч: 2800 мл).</em></p>
+            `
+        },
+        prep: {
+            title: 'Справочник экстренных препаратов',
+            content: `
+                <h4>💊 Таблица дозировок</h4>
+                <table>
+                    <tr><th>Препарат</th><th>Дозировка / форма</th><th>Показания</th><th>Особенности</th></tr>
+                    <tr><td>Адреналин</td><td>0,1% – 1 мл (1 мг/мл)</td><td>Анафилаксия, остановка сердца</td><td>В/м 0,3–0,5 мг; при СЛР 1 мг в/в 3–5 мин</td></tr>
+                    <tr><td>Атропин</td><td>0,1% – 1 мл (0,5 мг/мл)</td><td>Брадиаритмия, отравление ФОС</td><td>0,5–1 мг в/в, при ФОС до эффекта</td></tr>
+                    <tr><td>Допамин</td><td>4% – 5 мл (40 мг/мл)</td><td>Шок, гипотензия</td><td>Инфузия 2–20 мкг/кг/мин, титровать</td></tr>
+                    <tr><td>Норадреналин</td><td>2 мг/мл – 4 мл</td><td>Септический шок</td><td>Инфузия 0,05–0,5 мкг/кг/мин</td></tr>
+                    <tr><td>Амиодарон</td><td>50 мг/мл – 3 мл</td><td>Желудочковая тахиаритмия</td><td>300 мг в/в болюсно</td></tr>
+                    <tr><td>Морфин</td><td>1% – 1 мл (10 мг/мл)</td><td>Острая боль, отёк лёгких</td><td>2–5 мг в/в, титровать</td></tr>
+                    <tr><td>Налоксон</td><td>0,4 мг/мл – 1 мл</td><td>Передозировка опиоидов</td><td>0,4–2 мг в/в, повторять</td></tr>
+                    <tr><td>Дексаметазон</td><td>4 мг/мл – 1 мл</td><td>Отёк мозга, аллергии, астма</td><td>4–20 мг в/в или в/м</td></tr>
+                    <tr><td>Преднизолон</td><td>30 мг/мл – 1 мл</td><td>Шок, аллергия, анафилаксия</td><td>90–150 мг в/в, повторять</td></tr>
+                    <tr><td>Активированный уголь</td><td>порошок/таблетки</td><td>Отравления</td><td>1 г/кг внутрь, при сознании</td></tr>
+                    <tr><td>Кальция хлорид</td><td>10% – 10 мл</td><td>Гипокальциемия, гиперкалиемия</td><td>5–10 мл в/в медленно</td></tr>
+                </table>
+            `
+        },
+        cheklist: {
+            title: 'Чек-лист готовности бригады',
+            content: `
+                <h4>✅ Оснащение автомобиля СМП (класс "В" / "С")</h4>
+                <ul>
+                    <li>Дефибриллятор (электроды взрослые/детские)</li>
+                    <li>Электрокардиограф (12 отведений) с передачей</li>
+                    <li>Аппарат ИВЛ портативный</li>
+                    <li>Пульсоксиметр (взрослый/детский)</li>
+                    <li>Электроотсасыватель с фильтром</li>
+                    <li>Кислородный редуктор с баллонами (основной + запасной)</li>
+                    <li>Тележка-каталка, носилки, щит спинальный, шины</li>
+                    <li>Укладки: общепрофильная, реанимационная, акушерская, противоэпидемическая</li>
+                    <li>Расходные материалы (системы, катетеры, шприцы, перевязка)</li>
+                    <li>Сейф для наркотических и психотропных препаратов</li>
+                    <li>Средства связи (радиостанция, телефон, ГЛОНАСС)</li>
+                </ul>
+                <h4>📋 Документация</h4>
+                <ul>
+                    <li>Карта вызова СМП (бумажная/электронная)</li>
+                    <li>Сопроводительный лист для пациента</li>
+                    <li>Журнал учёта работы бригады</li>
+                    <li>Инструкции и памятки</li>
+                </ul>
+                <h4>👥 Персонал</h4>
+                <ul>
+                    <li>Состав бригады укомплектован (врач/фельдшер, медсестра, водитель)</li>
+                    <li>Сертификаты/аккредитация, СИЗ</li>
+                    <li>Предрейсовый медицинский осмотр водителя</li>
+                </ul>
+            `
+        }
+    };
+
+    // ==================== ФУНКЦИИ ====================
+    function openDoc(id) {
+        const data = docsData[id];
+        if (!data) return;
+        document.getElementById('modalTitle').innerHTML = data.title;
+        document.getElementById('modalBody').innerHTML = data.content;
+        document.getElementById('docModal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        document.getElementById('docModal').classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+
+    // Закрыть по клику на фон
+    document.getElementById('docModal').addEventListener('click', function(e) {
+        if (e.target === this) closeModal();
+    });
+
+    // Закрыть по Escape
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeModal();
+    });
+
+    // ==================== ПОИСК ====================
+    function filterDocs() {
+        const query = document.getElementById('searchInput').value.toLowerCase().trim();
+        const cards = document.querySelectorAll('.doc-card');
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const title = card.querySelector('.title')?.textContent?.toLowerCase() || '';
+            const desc = card.querySelector('.desc')?.textContent?.toLowerCase() || '';
+            const tags = card.dataset.tags?.toLowerCase() || '';
+            const match = title.includes(query) || desc.includes(query) || tags.includes(query);
+            card.style.display = match ? 'flex' : 'none';
+            if (match) visibleCount++;
+        });
+
+        // Показываем/скрываем секции, если в них нет видимых карточек
+        document.querySelectorAll('.section').forEach(section => {
+            const visibleCards = section.querySelectorAll('.doc-card[style*="display: flex"]');
+            section.style.display = visibleCards.length > 0 ? 'block' : 'none';
+        });
+
+        // Если поиск пустой — показать все секции
+        if (!query) {
+            document.querySelectorAll('.section').forEach(s => s.style.display = 'block');
+        }
+    }
+
+    // ==================== ФИЛЬТР ПО КАТЕГОРИЯМ ====================
+    function filterCategory(cat) {
+        document.getElementById('searchInput').value = '';
+        const sections = document.querySelectorAll('.section');
+        sections.forEach(section => {
+            if (cat === 'all') {
+                section.style.display = 'block';
+            } else {
+                const category = section.dataset.category;
+                section.style.display = (category === cat) ? 'block' : 'none';
+            }
+        });
+        // Показать все карточки
+        document.querySelectorAll('.doc-card').forEach(c => c.style.display = 'flex');
+        // Сбросить подсветку навигации
+        document.querySelectorAll('.nav-card').forEach(n => n.style.background = '#f0f5fb');
+        if (cat !== 'all') {
+            const activeNav = document.querySelector(`.nav-card[data-cat="${cat}"]`);
+            if (activeNav) activeNav.style.background = '#d4e2f0';
+        }
+    }
+
+    // Инициализация: все карточки видны, все секции видны
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.doc-card').forEach(c => c.style.display = 'flex');
+        document.querySelectorAll('.section').forEach(s => s.style.display = 'block');
+    });
+</script>
+
+</body>
+</html>
